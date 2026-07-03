@@ -1,0 +1,246 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens. Dark is the default surface; `.light` on <html> flips to the
+ * light theme. Semantic variables are consumed both directly and through the
+ * Tailwind color utilities mapped in the `@theme inline` block below.
+ */
+:root {
+	--bg: #0b0e14;
+	--surface: #131722;
+	--surface-2: #1b2130;
+	--surface-3: #232a3b;
+	--fg: #e7eaf1;
+	--muted: #98a2b3;
+	--faint: #6b7486;
+	--border: #262d3d;
+	--border-strong: #333c50;
+
+	--accent: #7c5cff;
+	--accent-2: #22d3ee;
+	--accent-fg: #ffffff;
+	--accent-soft: color-mix(in oklab, var(--accent) 16%, transparent);
+
+	--danger: #ff5470;
+	--warn: #fbbf24;
+	--ok: #34d399;
+
+	--ring: color-mix(in oklab, var(--accent) 55%, transparent);
+	--shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+	--shadow-md: 0 8px 24px -8px rgb(0 0 0 / 0.55);
+	--shadow-lg: 0 24px 60px -20px rgb(0 0 0 / 0.65);
+
+	--grad-accent: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+
+.light {
+	--bg: #f5f6fb;
+	--surface: #ffffff;
+	--surface-2: #f0f2f8;
+	--surface-3: #e6e9f2;
+	--fg: #171b26;
+	--muted: #5b6577;
+	--faint: #8791a3;
+	--border: #e3e7f0;
+	--border-strong: #d3d9e6;
+
+	--accent: #6d4bff;
+	--accent-2: #0891b2;
+	--accent-fg: #ffffff;
+	--accent-soft: color-mix(in oklab, var(--accent) 12%, transparent);
+
+	--danger: #e11d48;
+	--warn: #d97706;
+	--ok: #059669;
+
+	--shadow-sm: 0 1px 2px rgb(16 24 40 / 0.06);
+	--shadow-md: 0 12px 28px -12px rgb(16 24 40 / 0.18);
+	--shadow-lg: 0 28px 64px -24px rgb(16 24 40 / 0.24);
+}
+
+@theme inline {
+	--color-bg: var(--bg);
+	--color-surface: var(--surface);
+	--color-surface-2: var(--surface-2);
+	--color-surface-3: var(--surface-3);
+	--color-fg: var(--fg);
+	--color-muted: var(--muted);
+	--color-faint: var(--faint);
+	--color-border: var(--border);
+	--color-border-strong: var(--border-strong);
+	--color-accent: var(--accent);
+	--color-accent-2: var(--accent-2);
+	--color-accent-fg: var(--accent-fg);
+	--color-danger: var(--danger);
+	--color-warn: var(--warn);
+	--color-ok: var(--ok);
+
+	--font-sans:
+		'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+	--radius-xl: 1rem;
+	--radius-2xl: 1.25rem;
+	--radius-3xl: 1.75rem;
+}
+
+html {
+	font-family: var(--font-sans);
+	background-color: var(--bg);
+	color: var(--fg);
+	-webkit-text-size-adjust: 100%;
+	scrollbar-gutter: stable;
+}
+
+html[lang='fa'] {
+	font-family: 'Vazirmatn', var(--font-sans);
+}
+
+body {
+	min-height: 100dvh;
+	background:
+		radial-gradient(60rem 60rem at 15% -10%, color-mix(in oklab, var(--accent) 14%, transparent), transparent 60%),
+		radial-gradient(50rem 50rem at 110% 10%, color-mix(in oklab, var(--accent-2) 12%, transparent), transparent 55%),
+		var(--bg);
+	background-attachment: fixed;
+}
+
+@layer base {
+	* {
+		border-color: var(--border);
+	}
+
+	::selection {
+		background: color-mix(in oklab, var(--accent) 35%, transparent);
+		color: var(--fg);
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--ring);
+		outline-offset: 2px;
+	}
+
+	button {
+		cursor: pointer;
+		-webkit-tap-highlight-color: transparent;
+	}
+
+	button:disabled {
+		cursor: not-allowed;
+	}
+
+	input,
+	select,
+	textarea {
+		font: inherit;
+		color: inherit;
+	}
+
+	::-webkit-scrollbar {
+		width: 10px;
+		height: 10px;
+	}
+	::-webkit-scrollbar-thumb {
+		background: var(--border-strong);
+		border-radius: 999px;
+		border: 2px solid transparent;
+		background-clip: content-box;
+	}
+	::-webkit-scrollbar-thumb:hover {
+		background: var(--faint);
+		background-clip: content-box;
+	}
+}
+
+@layer components {
+	.card {
+		background: color-mix(in oklab, var(--surface) 88%, transparent);
+		border: 1px solid var(--border);
+		border-radius: var(--radius-2xl);
+		box-shadow: var(--shadow-md);
+		backdrop-filter: blur(12px);
+	}
+
+	.text-gradient {
+		background: var(--grad-accent);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+	}
+
+	/* Tactile calculator / tool key */
+	.key {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: var(--radius-xl);
+		background: var(--surface-2);
+		border: 1px solid var(--border);
+		color: var(--fg);
+		font-variant-numeric: tabular-nums;
+		font-weight: 500;
+		user-select: none;
+		transition:
+			transform 0.08s ease,
+			background 0.15s ease,
+			border-color 0.15s ease,
+			box-shadow 0.15s ease;
+	}
+	.key:hover {
+		background: var(--surface-3);
+		border-color: var(--border-strong);
+	}
+	.key:active {
+		transform: translateY(1px) scale(0.98);
+	}
+	.key-accent {
+		background: var(--grad-accent);
+		border-color: transparent;
+		color: var(--accent-fg);
+		box-shadow: 0 8px 20px -8px color-mix(in oklab, var(--accent) 70%, transparent);
+	}
+	.key-accent:hover {
+		background: var(--grad-accent);
+		filter: brightness(1.06);
+	}
+	.key-muted {
+		background: var(--surface);
+		color: var(--muted);
+	}
+
+	.field {
+		width: 100%;
+		background: var(--surface-2);
+		border: 1px solid var(--border);
+		border-radius: var(--radius-xl);
+		padding: 0.7rem 0.9rem;
+		transition:
+			border-color 0.15s ease,
+			box-shadow 0.15s ease;
+	}
+	.field:focus {
+		outline: none;
+		border-color: var(--accent);
+		box-shadow: 0 0 0 3px var(--accent-soft);
+	}
+
+	.chip {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		padding: 0.3rem 0.7rem;
+		border-radius: 999px;
+		border: 1px solid var(--border);
+		background: var(--surface-2);
+		color: var(--muted);
+		font-size: 0.8rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.001ms !important;
+		transition-duration: 0.001ms !important;
+	}
+}
