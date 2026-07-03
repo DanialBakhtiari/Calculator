@@ -1,0 +1,76 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      method:
+        description: Deployment method
+        type: choice
+        options: [ftp, ssh]
+        default: ftp
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: build/
+          retention-days: 7
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: build
+
+      # --- Option A: FTP / FTPS (shared hosting, cPanel, etc.) ---
+      # Runs automatically on push, or on a manual run with method = ftp.
+      # Required secrets: FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
+      # Optional secret:  FTP_SERVER_DIR (defaults to the FTP root)
+      - name: Deploy via FTP
+        if: ${{ github.event_name == 'push' || inputs.method == 'ftp' }}
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./build/
+          server-dir: ${{ secrets.FTP_SERVER_DIR || './' }}
+
+      # --- Option B: SSH / rsync (VPS, dedicated server) ---
+      # Trigger from the Actions tab with method = ssh.
+      # Required secrets: SSH_HOST, SSH_USER, SSH_PRIVATE_KEY, SSH_TARGET_DIR
+      # Optional secret:  SSH_PORT (defaults to 22)
+      - name: Deploy via SSH (rsync)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.method == 'ssh' }}
+        run: |
+          mkdir -p ~/.ssh
+          install -m 600 /dev/null ~/.ssh/id_ed25519
+          printf '%s\n' "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_ed25519
+          PORT="${{ secrets.SSH_PORT || 22 }}"
+          ssh-keyscan -p "$PORT" -H "${{ secrets.SSH_HOST }}" >> ~/.ssh/known_hosts
+          rsync -avz --delete -e "ssh -p $PORT -i ~/.ssh/id_ed25519" \
+            ./build/ "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ secrets.SSH_TARGET_DIR }}"
