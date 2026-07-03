@@ -1,0 +1,1 @@
+dialog.svelte-1ei7o0h{margin:auto}dialog.svelte-1ei7o0h::backdrop{-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);background:#0204088c}dialog[open].svelte-1ei7o0h{animation:.18s ease-out svelte-1ei7o0h-pop}@keyframes svelte-1ei7o0h-pop{0%{opacity:0;transform:translateY(8px)scale(.98)}}@media (prefers-reduced-motion:reduce){dialog[open].svelte-1ei7o0h{animation:none}}

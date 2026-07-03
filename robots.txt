@@ -1,0 +1,5 @@
+# Precision — Engineering Calculator
+User-agent: *
+Allow: /
+
+Sitemap: https://tools.danialbakhtiari.com/calculator/sitemap.xml

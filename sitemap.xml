@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+	xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+	xmlns:xhtml="http://www.w3.org/1999/xhtml"
+>
+	<url>
+		<loc>https://tools.danialbakhtiari.com/calculator/en/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://tools.danialbakhtiari.com/calculator/en/" />
+		<xhtml:link rel="alternate" hreflang="fa" href="https://tools.danialbakhtiari.com/calculator/fa/" />
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://tools.danialbakhtiari.com/calculator/en/" />
+		<lastmod>2026-07-03</lastmod>
+		<changefreq>monthly</changefreq>
+		<priority>1.0</priority>
+	</url>
+	<url>
+		<loc>https://tools.danialbakhtiari.com/calculator/fa/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://tools.danialbakhtiari.com/calculator/en/" />
+		<xhtml:link rel="alternate" hreflang="fa" href="https://tools.danialbakhtiari.com/calculator/fa/" />
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://tools.danialbakhtiari.com/calculator/en/" />
+		<lastmod>2026-07-03</lastmod>
+		<changefreq>monthly</changefreq>
+		<priority>1.0</priority>
+	</url>
+	<url>
+		<loc>https://tools.danialbakhtiari.com/calculator/en/solver/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://tools.danialbakhtiari.com/calculator/en/solver/" />
+		<xhtml:link rel="alternate" hreflang="fa" href="https://tools.danialbakhtiari.com/calculator/fa/solver/" />
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://tools.danialbakhtiari.com/calculator/en/solver/" />
+		<lastmod>2026-07-03</lastmod>
+		<changefreq>monthly</changefreq>
+		<priority>0.9</priority>
+	</url>
+	<url>
+		<loc>https://tools.danialbakhtiari.com/calculator/fa/solver/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://tools.danialbakhtiari.com/calculator/en/solver/" />
+		<xhtml:link rel="alternate" hreflang="fa" href="https://tools.danialbakhtiari.com/calculator/fa/solver/" />
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://tools.danialbakhtiari.com/calculator/en/solver/" />
+		<lastmod>2026-07-03</lastmod>
+		<changefreq>monthly</changefreq>
+		<priority>0.9</priority>
+	</url>
+	<url>
+		<loc>https://tools.danialbakhtiari.com/calculator/en/probability/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://tools.danialbakhtiari.com/calculator/en/probability/" />
+		<xhtml:link rel="alternate" hreflang="fa" href="https://tools.danialbakhtiari.com/calculator/fa/probability/" />
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://tools.danialbakhtiari.com/calculator/en/probability/" />
+		<lastmod>2026-07-03</lastmod>
+		<changefreq>monthly</changefreq>
+		<priority>0.8</priority>
+	</url>
+	<url>
+		<loc>https://tools.danialbakhtiari.com/calculator/fa/probability/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://tools.danialbakhtiari.com/calculator/en/probability/" />
+		<xhtml:link rel="alternate" hreflang="fa" href="https://tools.danialbakhtiari.com/calculator/fa/probability/" />
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://tools.danialbakhtiari.com/calculator/en/probability/" />
+		<lastmod>2026-07-03</lastmod>
+		<changefreq>monthly</changefreq>
+		<priority>0.8</priority>
+	</url>
+</urlset>
